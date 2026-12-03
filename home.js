@@ -97,12 +97,12 @@ if ((equipeGrid || bookingList || doctorProfile) && typeof equipe !== 'undefined
     if (text) node.textContent = text;
     return node;
   }
-  function portrait(person, className) {
+  function portrait(person, className, loading = 'lazy') {
     if (person.immagine) {
       const image = element('img', className);
       image.src = person.immagine;
       image.alt = person.nome;
-      image.loading = 'lazy';
+      image.loading = loading;
       return image;
     }
     const placeholder = element('div', `${className} about-photo-placeholder`);
@@ -123,7 +123,7 @@ if ((equipeGrid || bookingList || doctorProfile) && typeof equipe !== 'undefined
     const name = element(profileHero ? 'h1' : 'h3', '', person.nome);
     const role = element('p', '', booking ? bookingSpecialty(person) : person.specializzazione);
     if (booking || person.immagine) {
-      card.append(portrait(person, booking ? 'booking-card-image' : 'about-portrait'));
+      card.append(portrait(person, booking ? 'booking-card-image' : 'about-portrait', profileHero ? 'eager' : 'lazy'));
     }
     if (booking) {
       const content = element('div', 'booking-card-content');
@@ -186,15 +186,19 @@ if ((equipeGrid || bookingList || doctorProfile) && typeof equipe !== 'undefined
     if (doctor) {
       document.title = `${doctor.nome} | De Vitis Poliambulatorio`;
       doctorProfile.prepend(personCard(doctor, true, true));
-      doctorProfile.querySelector('#doctor-information').textContent =
-        doctor.descrizione || `${doctor.specializzazione} presso il Poliambulatorio De Vitis.`;
+      const description = doctor.descrizione || `${doctor.specializzazione} presso il Poliambulatorio De Vitis.`;
+      const paragraphs = Array.isArray(description) ? description : [description];
+      doctorProfile.querySelector('#doctor-information').append(
+        ...paragraphs.map(paragraph => element('p', '', paragraph))
+      );
 
       if (doctor.prestazioni?.length) {
         const services = element('ul');
         services.append(...doctor.prestazioni.map(service => element('li', '', service)));
         doctorProfile.querySelector('#doctor-services').replaceWith(services);
+        initDoctorBooking(doctorProfile.querySelector('form'), doctor.prestazioni);
+        doctorProfile.querySelector('#doctor-booking-unavailable').hidden = true;
       }
-      doctorProfile.querySelector('form').addEventListener('submit', event => event.preventDefault());
       doctorProfile.hidden = false;
       document.querySelector('#doctor-profile-unavailable').hidden = true;
     }

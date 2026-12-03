@@ -7,6 +7,7 @@
   <meta name="description" content="Consulta il profilo e le informazioni sulle visite degli specialisti del Poliambulatorio De Vitis.">
   <link rel="icon" href="assets/favicon-google.png" type="image/png">
   <script src="medici.js" defer></script>
+  <script src="medico.js" defer></script>
   <script src="home.js" defer></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,49 +25,65 @@
       <div class="doctor-profile-details">
         <section class="doctor-panel" aria-labelledby="doctor-information-title">
           <h2 id="doctor-information-title">Informazioni</h2>
-          <p id="doctor-information"></p>
+          <div id="doctor-information"></div>
         </section>
         <section class="doctor-panel" aria-labelledby="doctor-services-title">
           <h2 id="doctor-services-title">Prestazioni</h2>
-          <p id="doctor-services">Per informazioni sulle prestazioni disponibili, contatta il poliambulatorio.</p>
+          <p id="doctor-services">Per informazioni sulle prestazioni disponibili, chiama il poliambulatorio al <a href="tel:+390832453967">0832 453967</a>.</p>
         </section>
       </div>
 
-      <section class="doctor-panel doctor-booking" aria-labelledby="doctor-booking-title">
+      <section class="doctor-booking" aria-labelledby="doctor-booking-title">
         <h2 id="doctor-booking-title">Prenota una visita</h2>
-        <form aria-describedby="doctor-availability">
-          <div class="doctor-field">
-            <label for="doctor-first-name">Nome*</label>
-            <input id="doctor-first-name" type="text" autocomplete="given-name" required>
-          </div>
-          <div class="doctor-field">
-            <label for="doctor-last-name">Cognome*</label>
-            <input id="doctor-last-name" type="text" autocomplete="family-name" required>
-          </div>
-          <div class="doctor-field">
-            <label for="doctor-email">Indirizzo e-mail*</label>
-            <input id="doctor-email" type="email" autocomplete="email" required>
-          </div>
-          <div class="doctor-field">
-            <label for="doctor-phone">Numero di telefono*</label>
-            <input id="doctor-phone" type="tel" autocomplete="tel" required>
-          </div>
-
-          <div>
-            <p>Seleziona un giorno</p>
-            <div class="doctor-days" aria-hidden="true">
-              <span class="doctor-day-arrow"></span>
-              <span>—</span><span>—</span><span>—</span>
-              <span class="doctor-day-arrow"></span>
+        <p id="doctor-booking-unavailable" class="doctor-panel">La prenotazione online per questo profilo non è disponibile. Per fissare una visita, chiama il poliambulatorio al <a href="tel:+390832453967">0832 453967</a>.</p>
+        <form aria-describedby="doctor-demo" autocomplete="off" novalidate hidden>
+          <fieldset class="doctor-panel doctor-booking-card" aria-labelledby="doctor-booking-title">
+            <div class="doctor-field">
+              <label for="doctor-first-name">Nome*</label>
+              <input id="doctor-first-name" type="text" autocomplete="given-name" placeholder="Inserisci nome" required>
             </div>
+            <div class="doctor-field">
+              <label for="doctor-last-name">Cognome*</label>
+              <input id="doctor-last-name" type="text" autocomplete="family-name" placeholder="Inserisci cognome" required>
+            </div>
+            <div class="doctor-field">
+              <label for="doctor-phone">Numero di telefono*</label>
+              <input id="doctor-phone" type="tel" autocomplete="tel" placeholder="Inserisci numero di telefono" required>
+            </div>
+            <div class="doctor-field">
+              <label for="doctor-email">E-mail*</label>
+              <input id="doctor-email" type="email" autocomplete="email" placeholder="Inserisci e-mail" required>
+            </div>
+            <div class="doctor-field">
+              <label for="doctor-service">Prestazioni disponibili*</label>
+              <div class="doctor-select">
+                <select id="doctor-service" required>
+                  <option value="" selected disabled>Seleziona una prestazione</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="doctor-calendar">
+                <p id="doctor-days-title">Seleziona un giorno</p>
+                <div class="doctor-calendar-nav">
+                  <button class="doctor-day-arrow" type="button" aria-label="Date precedenti" aria-disabled="true"></button>
+                  <div class="doctor-days" role="group" aria-labelledby="doctor-days-title"></div>
+                  <button class="doctor-day-arrow" type="button" aria-label="Date successive"></button>
+                </div>
+                <p id="doctor-times-title">Orari disponibili</p>
+                <div class="doctor-times" role="group" aria-labelledby="doctor-times-title"></div>
+              </div>
+              <p id="doctor-errors" class="doctor-errors" role="alert"></p>
+            </div>
+          </fieldset>
+          <button class="doctor-submit" type="submit">Prenota</button>
+          <p class="doctor-confirmation" role="status"></p>
+          <div class="doctor-privacy">
+            <input id="doctor-privacy" type="checkbox" required>
+            <label for="doctor-privacy">Dichiaro di aver letto l’<a href="privacy-policy.html">Informativa Privacy</a>.</label>
           </div>
-          <div>
-            <p>Orari disponibili</p>
-            <p class="doctor-availability" id="doctor-availability">
-              Disponibilità online non pubblicata. Per fissare una visita, chiama il poliambulatorio al <a href="tel:+390832453967">0832 453967</a>.
-            </p>
-          </div>
-          <button class="doctor-submit" type="submit" disabled>Prenota</button>
+          <p id="doctor-demo">Modalità demo. Nessun appuntamento verrà fissato.</p>
         </form>
       </section>
     </div>

@@ -3350,128 +3350,346 @@ html.css-home:has(.about-restyled) {
 }
 
 /* Individual doctor profile */
+.doctor-profile-page {
+  --doctor-calendar-bg:#dbe7ee;
+  --doctor-choice-bg:#c4d7e3;
+  --doctor-choice-border:#aec0cc;
+  --doctor-selection:#a6b59a;
+  --doctor-panel-border:#d3d4ce;
+  --doctor-booking-padding:clamp(16px,2.25vw,31px);
+}
+
 :where(html.css-home) .doctor-profile-page main {
   padding-bottom:42px;
   color:var(--home-blue);
 }
 
-:where(html.css-home) .doctor-profile-content {
+.doctor-profile-page .doctor-profile-content {
   margin:clamp(24px,6.22vw,85px) var(--booking-gutter) 0;
 }
 
-:where(html.css-home) .doctor-profile-grid {
+.doctor-profile-page .booking-card {
+  background:#6195b8;
+}
+
+.doctor-profile-page .booking-card-content p {
+  color:var(--white);
+}
+
+.doctor-profile-page .doctor-profile-grid {
   display:grid;
-  grid-template-columns:minmax(0,1.325fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
   align-items:start;
-  gap:clamp(24px,5.27vw,72px);
+  gap:clamp(24px,3vw,41px);
   margin-top:clamp(28px,3.44vw,47px);
 }
 
-:where(html.css-home) .doctor-profile-details {
+.doctor-profile-page .doctor-profile-details {
   display:grid;
   gap:26px;
 }
 
-:where(html.css-home) .doctor-panel {
+.doctor-profile-page .doctor-panel {
   min-width:0;
-  padding:clamp(20px,2.5vw,34px);
-  border:1px solid #d3d4ce;
+  padding:clamp(22px,2.65vw,36px) clamp(18px,2.5vw,34px);
+  border:1px solid var(--doctor-panel-border);
   border-radius:20px;
   background:var(--white);
 }
 
-:where(html.css-home) .doctor-profile-details h2 {
-  margin:0 0 20px;
-  color:var(--home-light);
+.doctor-profile-page .doctor-profile-details .doctor-panel:last-child {
+  padding-block:clamp(24px,3.2vw,44px) clamp(30px,4.7vw,65px);
+}
+
+.doctor-profile-page :is(.doctor-profile-details,.doctor-booking) h2 {
+  margin:0 0 22px;
   font-size:clamp(24px,2.35vw,32px);
-  letter-spacing:-.04em;
+  font-weight:700;
+  letter-spacing:-.055em;
   text-transform:uppercase;
 }
 
-:where(html.css-home) .doctor-profile-details :is(p,ul) {
-  font-size:clamp(16px,1.46vw,20px);
-  line-height:1.5;
+.doctor-profile-page .doctor-profile-details h2 {
+  color:var(--home-light);
 }
 
-:where(html.css-home) .doctor-profile-details ul {
+.doctor-profile-page .doctor-profile-details :is(p,ul) {
+  font-size:clamp(16px,1.5vw,20.5px);
+  letter-spacing:.045em;
+  line-height:1.47;
+}
+
+.doctor-profile-page #doctor-information p + p {
+  margin-top:1.5em;
+}
+
+.doctor-profile-page .doctor-profile-details ul {
   padding-inline-start:1.65em;
+  line-height:1.41;
 }
 
-:where(html.css-home) .doctor-panel.doctor-booking {
-  padding:20px;
-  border-radius:16px;
+.doctor-profile-page .doctor-booking {
+  --doctor-action-overlap:56px;
+  padding:0;
 }
 
-:where(html.css-home) .doctor-booking h2 {
-  margin:0 0 clamp(20px,2.5vw,34px);
-  font-size:clamp(24px,2.35vw,32px);
+.doctor-profile-page .doctor-booking h2 {
+  margin:0;
+  padding:clamp(22px,2.65vw,36px) var(--doctor-booking-padding) 22px;
+  border:1px solid var(--doctor-panel-border);
+  border-bottom:0;
+  border-radius:20px 20px 0 0;
+  background:var(--white);
+}
+
+.doctor-profile-page .doctor-booking :where(.doctor-booking-card,#doctor-booking-unavailable) {
+  padding:0 var(--doctor-booking-padding) 27px;
+  border-top:0;
+  border-radius:0 0 20px 20px;
+}
+
+.doctor-profile-page .doctor-booking-card {
+  display:grid;
+  gap:20px;
+  min-inline-size:0;
+  margin-bottom:calc(-1 * var(--doctor-action-overlap));
+  padding-bottom:calc(27px + var(--doctor-action-overlap));
+}
+
+.doctor-profile-page .doctor-field {
+  display:grid;
+  gap:8px;
+  min-width:0;
+}
+
+.doctor-profile-page .doctor-field label {
+  padding-inline:5px;
+  font-size:clamp(16px,1.46vw,20px);
+  font-weight:600;
+  letter-spacing:.045em;
+}
+
+.doctor-profile-page .doctor-booking .doctor-field :is(input,select) {
+  width:100%;
+  min-width:0;
+  min-height:41px;
+  padding:7px 12px;
+  border:1px solid var(--home-blue);
+  border-radius:999px;
+  background:var(--white);
+  color:inherit;
+  font:600 16px/1.35 var(--font-body);
+  letter-spacing:.045em;
+  opacity:1;
+}
+
+.doctor-profile-page .doctor-field input::placeholder {
+  color:var(--home-blue);
+  font-weight:400;
+  opacity:1;
+}
+
+.doctor-profile-page .doctor-select {
+  position:relative;
+  min-width:0;
+}
+
+.doctor-profile-page .doctor-select::after {
+  content:'';
+  position:absolute;
+  right:17px;
+  top:50%;
+  width:14px;
+  height:14px;
+  border:solid currentColor;
+  border-width:0 1px 1px 0;
+  transform:translateY(-70%) rotate(45deg);
+  pointer-events:none;
+}
+
+.doctor-profile-page .doctor-booking .doctor-field select {
+  appearance:none;
+  padding-right:40px;
+  border-color:#c8d4dc;
+  background:var(--doctor-calendar-bg);
+  cursor:pointer;
+}
+
+.doctor-profile-page .doctor-field select:has(option[value=""]:checked) {
   font-weight:400;
 }
 
-:where(html.css-home) .doctor-booking form {
-  display:grid;
-  gap:clamp(20px,2.2vw,30px);
+.doctor-profile-page .doctor-field select:valid {
+  background:var(--doctor-selection);
 }
 
-:where(html.css-home) .doctor-field {
+.doctor-profile-page .doctor-calendar {
+  margin:8px -5px 0;
+  padding:16px 16px 26px;
+  border-radius:20px;
+  background:var(--doctor-calendar-bg);
+  text-align:center;
+}
+
+.doctor-profile-page .doctor-calendar p {
+  margin:0 0 14px;
+  font-size:clamp(16px,1.46vw,20px);
+  letter-spacing:.045em;
+}
+
+.doctor-profile-page .doctor-calendar-nav {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:4px;
+}
+
+.doctor-profile-page :is(.doctor-days,.doctor-times) {
   display:grid;
   gap:8px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
 }
 
-:where(html.css-home) .doctor-booking .doctor-field input {
-  width:100%;
+.doctor-profile-page .doctor-times {
+  gap:5px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding-inline:4px 0;
+}
+
+.doctor-profile-page #doctor-times-title {
+  margin:24px 0 9px;
+}
+
+.doctor-profile-page .doctor-booking :is(.doctor-days,.doctor-times) button {
   min-width:0;
-  min-height:42px;
-  padding:8px 10px;
-  border:1px solid #8c9dae;
-  border-radius:6px;
+  min-height:47px;
+  border:1px solid var(--doctor-choice-border);
+  border-radius:999px;
+  background:var(--doctor-choice-bg);
+  color:inherit;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.doctor-profile-page .doctor-booking .doctor-days button {
+  display:grid;
+  place-content:center;
+  min-height:76px;
+  border-radius:4px;
+  line-height:1.1;
+  letter-spacing:.035em;
+  text-transform:capitalize;
+}
+
+.doctor-profile-page .doctor-days strong {
+  margin-block:2px;
+  font-size:22px;
+}
+
+.doctor-profile-page .doctor-booking :is(.doctor-days,.doctor-times) button[aria-pressed="true"] {
+  background:var(--doctor-selection);
+}
+
+.doctor-profile-page .doctor-day-arrow {
+  display:grid;
+  width:26px;
+  min-height:44px;
+  place-items:center;
+  border:0;
   background:transparent;
   color:inherit;
+  cursor:pointer;
 }
 
-:where(html.css-home) .doctor-days {
-  display:grid;
-  grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;
-  align-items:center;
-  gap:clamp(6px,.73vw,10px);
-  margin-top:12px;
-  color:#667589;
-}
-
-:where(html.css-home) .doctor-days span:not(.doctor-day-arrow) {
-  display:grid;
-  min-height:clamp(58px,5.7vw,78px);
-  place-items:center;
-  border:1px solid #8c9dae;
-  border-radius:4px;
-}
-
-:where(html.css-home) .doctor-day-arrow {
-  width:14px;
-  height:14px;
-  margin-inline:4px;
+.doctor-profile-page .doctor-day-arrow::before {
+  content:'';
+  width:18px;
+  height:18px;
   border:solid currentColor;
-  border-width:0 3px 3px 0;
+  border-width:0 4px 4px 0;
   transform:rotate(135deg);
 }
 
-:where(html.css-home) .doctor-day-arrow:last-child {
+.doctor-profile-page .doctor-day-arrow:last-child::before {
   transform:rotate(-45deg);
 }
 
-:where(html.css-home) .doctor-availability {
-  margin-top:10px;
-  font-size:15px;
+.doctor-profile-page .doctor-day-arrow[aria-disabled="true"] {
+  cursor:default;
+  opacity:.55;
 }
 
-:where(html.css-home) .doctor-booking .doctor-submit {
-  min-height:46px;
-  padding:8px 16px;
+.doctor-profile-page .doctor-booking :is(button,input,select):disabled {
+  cursor:default;
+  opacity:1;
+}
+
+.doctor-profile-page .doctor-booking :focus-visible {
+  outline:2px solid var(--home-blue);
+  outline-offset:3px;
+  scroll-margin-block:110px 20px;
+}
+
+.doctor-profile-page .doctor-errors:not(:empty) {
+  margin:10px 0;
+  padding:12px var(--doctor-booking-padding);
+  border:1px solid #9b2c2c;
+  border-radius:12px;
+  background:var(--white);
+  color:#9b2c2c;
+}
+
+.doctor-profile-page .doctor-booking [aria-invalid="true"]:not(:focus-visible) {
+  outline:1px solid #9b2c2c;
+  outline-offset:1px;
+}
+
+.doctor-profile-page .doctor-booking :is(.doctor-submit,.doctor-confirmation:not(:empty)) {
+  position:relative;
+  display:grid;
+  width:100%;
+  min-height:72px;
+  place-items:center;
+  padding:10px 14px;
   border:0;
-  border-radius:16px;
-  background:var(--home-blue);
+  border-radius:999px;
+  background:var(--home-green);
   color:var(--white);
-  opacity:.65;
+  font-size:clamp(22px,2.35vw,32px);
+  font-weight:600;
+  letter-spacing:-.06em;
+  text-align:center;
+}
+
+.doctor-profile-page .doctor-submit {
+  cursor:pointer;
+}
+
+.doctor-profile-page .doctor-privacy {
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+  margin:10px 10px 0;
+  font-size:clamp(14px,1.39vw,19px);
+  letter-spacing:.035em;
+}
+
+.doctor-profile-page .doctor-privacy input {
+  flex:none;
+  width:24px;
+  height:24px;
+  accent-color:var(--home-green);
+}
+
+.doctor-profile-page .doctor-privacy input:checked {
+  accent-color:#758964;
+}
+
+.doctor-profile-page #doctor-demo {
+  margin:8px 10px 0;
+  font-size:14px;
+  text-align:center;
 }
 
 @media(min-width:441px) and (max-width:1000px) {
@@ -3480,9 +3698,53 @@ html.css-home:has(.about-restyled) {
   }
 }
 
-@media(max-width:760px) {
-  :where(html.css-home) .doctor-profile-grid {
-    grid-template-columns:1fr;
+@media(max-width:860px) {
+  .doctor-profile-page .doctor-profile-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .doctor-profile-page .doctor-booking .doctor-field :is(input,select) {
+    min-height:44px;
+  }
+
+  .doctor-profile-page .doctor-day-arrow {
+    width:44px;
+  }
+
+  .doctor-profile-page .doctor-privacy label {
+    min-height:44px;
+  }
+}
+
+@media(max-width:480px) {
+  .doctor-profile-page .booking-card {
+    column-gap:12px;
+  }
+
+  .doctor-profile-page .booking-card-content h1 {
+    font-size:clamp(18px,5vw,22px);
+  }
+
+  .doctor-profile-page .booking-card-content p {
+    font-size:clamp(13px,3.5vw,16px);
+  }
+
+  .doctor-profile-page .doctor-calendar {
+    padding-inline:4px;
+  }
+
+  .doctor-profile-page .doctor-calendar-nav,
+  .doctor-profile-page .doctor-days {
+    gap:3px;
+  }
+
+  .doctor-profile-page .doctor-booking .doctor-days button {
+    font-size:clamp(10px,3vw,14px);
+    letter-spacing:0;
+  }
+
+  .doctor-profile-page .doctor-booking .doctor-times button {
+    font-size:14px;
   }
 }
 
